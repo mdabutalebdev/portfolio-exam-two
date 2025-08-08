@@ -1,220 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <!-- tailwind link start -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- tailwind link end -->
     <!-- custom css link start -->
     <style type="text/tailwindcss">
-        @theme {
-        --color-bannerup: rgba(0,0,0,.65);
+      @theme {
+        --color-bannerup: rgba(0, 0, 0, 0.65);
         --color-cardBg: rgb(245, 245, 245);
+
+        --font-ubuntu: "Ubuntu", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h5 {
+        font-family: Noto Serif;
+      }
+      p {
+        font-family: Noto Serif;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .animate-scroll {
+        animation: scroll 15s linear infinite;
+      }
+
+      /* Better mobile spacing */
+      @media (max-width: 640px) {
+        .container {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
       }
     </style>
     <!-- custom css link end -->
     <!-- fontawsome css link start -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <!-- fontawsome css link end -->
-</head>
+    <!-- google font start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- google font end -->
+  </head>
 
-<body>
-
+  <body>
     <section class="border-b border-gray-200">
-        <div class="container mx-auto flex items-center justify-between py-5 ">
-            <div class="logo">
-                <img src="images/logo.png" alt="logo.png">
-            </div>
-            <ul class="flex items-center justify-center gap-10 hidden lg:flex">
-                <li class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]  hover:border-b-3 duration-100">
-                    <a href="#">Home</a>
-                </li>
-                <li
-                    class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]    hover:border-b-3 duration-100">
-                    <a href="#">About</a>
-                </li>
-                <li
-                    class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]    hover:border-b-3 duration-100">
-                    <a href="#">Service</a>
-                </li>
-                <li
-                    class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]    hover:border-b-3 duration-100">
-                    <a href="#">Portfolio</a>
-                </li>
-                <li
-                    class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]    hover:border-b-3 duration-100">
-                    <a href="#">Blog</a>
-                </li>
-                <li
-                    class="text-[18px] font-medium text-[#323232]  hover:text-[#E5540A]    hover:border-b-3 duration-100">
-                    <a href="#">Contact</a>
-                </li>
-            </ul>
-            <div class="">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
+      <div
+        class="container mx-auto flex items-center justify-between py-5 px-4 sm:px-6 lg:px-8"
+      >
+        <div class="logo">
+          <img
+            src="images/logo.png"
+            alt="logo.png"
+            class="w-auto h-8 sm:h-10"
+          />
         </div>
+        <ul class="hidden md:flex items-center justify-center gap-6 lg:gap-10">
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">Home</a>
+          </li>
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">About</a>
+          </li>
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">Service</a>
+          </li>
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">Portfolio</a>
+          </li>
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">Blog</a>
+          </li>
+          <li
+            class="text-sm sm:text-base lg:text-[18px] font-medium text-[#323232] hover:text-[#E5540A] hover:border-b-3 duration-100"
+          >
+            <a href="#">Contact</a>
+          </li>
+        </ul>
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+          <button class="text-[#323232] hover:text-[#E5540A]">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+        <div class="hidden md:block">
+          <i class="fa-solid fa-magnifying-glass text-lg text-gray-300"></i>
+        </div>
+      </div>
     </section>
 
-
     <section class="border-b border-gray-200">
-        <div class="container mx-auto lg:flex border-x border-gray-200 px-10">
-            <div class="pt-10 md:pt-60 ">
-                <h2 class="text-[#323232] font-black text-6xl lg:text-[100px] w-full lg:w-[780px]">App & Software Developer</h2>
-                <div class="md:flex items-center gap-x-6 mt-5">
-                    <p class="uppercase tracking-[10px]">Robert Miller</p>
-                    <div class="h-[1px] w-24 bg-[#323232] hidden md:block"></div>
-                </div>
-                <button class="text-white bg-black py-4 px-10 hover:bg-[#E5540A] mt-10">
-                    Contact Us
-                </button>
-            </div>
-            <div class="">
-                <img src="images/bannerRight.png" alt="bannerRight.png" class="object-cover">
-            </div>
+        
+      <div
+        class="container mx-auto flex flex-col lg:flex-row border-x border-gray-200 px-4 sm:px-6 lg:px-10"
+      >
+      <h1 class="text-[12vw] lg:text-[200px] text-gray-100 absolute -z-999 px-10 lg:tracking-[25px] text-center">DEVELOPER</h1>
+        <div class="pt-10 md:pt-32 lg:pt-60 order-2 lg:order-1">
+          <h2
+            class="text-[#323232] font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[100px] w-full lg:w-[850px] leading-tight lg:leading-[130px]"
+          >
+            App & Software Developer
+          </h2>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-x-6 mt-5">
+            <p
+              class="uppercase tracking-[5px] sm:tracking-[10px] text-sm sm:text-base"
+            >
+              Robert Miller
+            </p>
+            <div
+              class="h-[1px] w-16 sm:w-24 bg-[#323232] hidden sm:block mt-2 sm:mt-0"
+            ></div>
+          </div>
+          <button
+            class="text-white bg-black py-3 px-6 sm:py-4 sm:px-10 hover:bg-[#E5540A] mt-6 sm:mt-10 text-sm sm:text-base"
+          >
+            Contact Us
+          </button>
         </div>
+        <div class="order-1 lg:order-2 mb-6 lg:mb-0">
+          <img
+            src="images/bannerRight.png"
+            alt="bannerRight.png"
+            class="object-cover w-full h-auto max-w-md mx-auto lg:max-w-none"
+          />
+        </div>
+      </div>
     </section>
 
     <section class="border-b border-gray-200">
-        <div class="container mx-auto lg:flex gap-20 border-x border-gray-200 px-10 py-20">
-            <div class="">
-                <img src="images/man.jpg" alt="">
-                <div class="h-[190px] w-[170px] bg-bannerup text-white rounded-xl translate-x-110 -translate-y-40">
-                    <h3 class="text-white text-[80px] font-medium text-center">8+</h3>
-                    <p class="font-medium text-[20px] px-2">years enperiance</p>
-                </div>
-            </div>
-            <div class="">
-                <div class="relative">
-                    <div class="border-2 h-12 w-10 border-[#e5540a] ">
-                        <p class="text-[#e5540a] font-medium text-[18px] bg-white absolute top-[10PX] left-4">About Me
-                        </p>
-                    </div>
-                    <h3 class="text-[#323232] font-medium text-[35px] lg:text-[64px] w-full lg:w-[670px]">Welcome to Tonu, Best Software Services
-                    </h3>
-                    <h4 class="text-[#a9a9a9] font-normal text-[30px] lg:w-[560px]">I have 8+ years of experiences in
-                        Software Development for give you better services.</h4>
-                    <p class="text-[#687693] font-normal text-[20px] w-full lg:w-[560px]">A wonderful serenity has taken
-                        possession of my entire soul, like these sweet mornings of spring
-                        which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot,
-                        which
-                        was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the
-                        exquisite</p>
-                </div>
-                <div class="lg:flex items-center gap-20">
-                    <div class="mt-10">
-                        <h3 class="text-[#e5540a] text-[56px] font-medium">500+</h3>
-                        <p class="text-[#687693] font-normal text-[20px]">Projects Completed</p>
-                    </div>
-                    <div class="mt-10">
-                        <h3 class="text-[#e5540a] text-[56px] font-medium">52+</h3>
-                        <p class="text-[#687693] font-normal text-[20px]">Awards Win</p>
-                    </div>
-                    <div class="mt-10">
-                        <h3 class="text-[#e5540a] text-[56px] font-medium">2M+</h3>
-                        <p class="text-[#687693] font-normal text-[20px]">Happy clients</p>
-                    </div>
-                </div>
-            </div>
+      <div
+        class="container mx-auto flex flex-col lg:flex-row gap-10 lg:gap-20 border-x border-gray-200 px-4 sm:px-6 lg:px-10 py-10 lg:py-20"
+      >
+        <div class="relative mb-8 lg:mb-0">
+          <img src="images/man.jpg" alt="" class=" " />
+          <div
+            class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 lg:translate-x-36 lg:-translate-y-40 h-[150px] w-[140px] sm:h-[190px] sm:w-[170px] bg-bannerup text-white rounded-xl flex flex-col justify-center items-center p-4"
+          >
+            <h3
+              class="text-white text-[60px] sm:text-[80px] font-medium text-center leading-none"
+            >
+              8+
+            </h3>
+            <p class="font-medium text-[14px] sm:text-[18px] text-center">
+              Years Experience
+            </p>
+          </div>
         </div>
+        <div class="mt-16 lg:mt-0">
+          <div class="relative">
+            <div class="border-2 h-12 w-10 border-[#e5540a]">
+              <p
+                class="text-[#e5540a] font-medium text-[18px] bg-white absolute top-[10px] left-4"
+              >
+                About Me
+              </p>
+            </div>
+            <h3
+              class="text-[#323232] font-medium text-[25px] sm:text-[35px] lg:text-[64px] w-full lg:w-[670px] leading-[70px] mt-4"
+            >
+              Welcome to Tonu, Best Software Services
+            </h3>
+            <h4
+              class="text-[#a9a9a9] font-normal text-[20px] sm:text-[25px] lg:text-[30px] w-full lg:w-[560px] mt-4"
+            >
+              I have 8+ years of experiences in Software Development for give
+              you better services.
+            </h4>
+            <p
+              class="text-[#687693] font-normal text-[16px] sm:text-[18px] lg:text-[20px] w-full lg:w-[560px] mt-4"
+            >
+              A wonderful serenity has taken possession of my entire soul, like
+              these sweet mornings of spring which I enjoy with my whole heart.
+              I am alone, and feel the charm of existence in this spot, which
+              was created for the bliss of souls like mine. I am so happy, my
+              dear friend, so absorbed in the exquisite
+            </p>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row lg:flex-row items-start sm:items-center gap-8 lg:gap-20 mt-8"
+          >
+            <div class="text-center sm:text-left">
+              <h3
+                class="text-[#e5540a] text-[40px] sm:text-[48px] lg:text-[56px] font-medium"
+              >
+                500+
+              </h3>
+              <p
+                class="text-[#687693] font-normal text-[16px] sm:text-[18px] lg:text-[20px]"
+              >
+                Projects Completed
+              </p>
+            </div>
+            <div class="text-center sm:text-left">
+              <h3
+                class="text-[#e5540a] text-[40px] sm:text-[48px] lg:text-[56px] font-medium"
+              >
+                52+
+              </h3>
+              <p
+                class="text-[#687693] font-normal text-[16px] sm:text-[18px] lg:text-[20px]"
+              >
+                Awards Win
+              </p>
+            </div>
+            <div class="text-center sm:text-left">
+              <h3
+                class="text-[#e5540a] text-[40px] sm:text-[48px] lg:text-[56px] font-medium"
+              >
+                2M+
+              </h3>
+              <p
+                class="text-[#687693] font-normal text-[16px] sm:text-[18px] lg:text-[20px]"
+              >
+                Happy clients
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
     <section>
-        <div class="container mx-auto border-x border-gray-200 px-10 py-20">
+      <div
+        class="container mx-auto border-x border-gray-200 px-4 sm:px-6 lg:px-10 py-10 lg:py-20"
+      >
+        <div class="relative">
+          <div class="border-2 h-12 w-10 border-[#e5540a] mx-auto">
+            <p
+              class="text-[#e5540a] font-medium text-[18px] bg-white absolute top-[10px] left-1/2 whitespace-nowrap"
+            >
+              Check services
+            </p>
+          </div>
+        </div>
+        <h3
+          class="text-[32px] sm:text-[48px] lg:text-[64px] font-medium text-center"
+        >
+          My best services
+        </h3>
 
-
-           <div class="relative">
-             <div class="border-2 h-12 w-10 border-[#e5540a] mx-auto">
-                <p class="text-[#e5540a] font-medium text-[18px] bg-white absolute top-[10PX] left-180">Check services</p>
-
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 mt-10 lg:mt-20"
+        >
+          <div class="group">
+            <div
+              class="w-full h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300"
+            >
+              <i
+                class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"
+              ></i>
+              <h3
+                class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300"
+              >
+                Website Design
+              </h3>
+              <p
+                class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300"
+              >
+                A wonderful serenity has taken possession of my entire soul,
+                like these sweet mornings.
+              </p>
+              <div
+                class="h-[45px] w-[45px] bg-[#B0B0B0] flex justify-center items-center ml-5 mt-8 group-hover:bg-[#393b3e] hover:bg-[#e5540a] duration-300"
+              >
+                <i class="fa-solid fa-arrow-right text-white text-center"></i>
+              </div>
             </div>
-           </div>
-            <h3 class="text-[64px] font-medium text-center">
-                My best services
-            </h3>
-
-            <div class="flex items-center justify-center mt-20">
-                <div class="group">
-                    <div
-                        class="w-[300px] h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300">
-                        <i
-                            class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"></i>
-                        <h3 class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300">
-                            Website Design
-                        </h3>
-                        <p
-                            class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300">
-                            A
-                            wonderful serenity has taken
-                            possession of my entire soul, like these sweet mornings.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div
-                        class="w-[300px] h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300">
-                        <i
-                            class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"></i>
-                        <h3 class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300">
-                            Website Design
-                        </h3>
-                        <p
-                            class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300">
-                            A
-                            wonderful serenity has taken
-                            possession of my entire soul, like these sweet mornings.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div
-                        class="w-[300px] h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300">
-                        <i
-                            class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"></i>
-                        <h3 class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300">
-                            Website Design
-                        </h3>
-                        <p
-                            class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300">
-                            A
-                            wonderful serenity has taken
-                            possession of my entire soul, like these sweet mornings.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div
-                        class="w-[300px] h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300">
-                        <i
-                            class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"></i>
-                        <h3 class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300">
-                            Website Design
-                        </h3>
-                        <p
-                            class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300">
-                            A
-                            wonderful serenity has taken
-                            possession of my entire soul, like these sweet mornings.</p>
-                    </div>
-                </div>
-
-
-
+          </div>
+          <div class="group">
+            <div
+              class="w-full h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300"
+            >
+              <i
+                class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"
+              ></i>
+              <h3
+                class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300"
+              >
+                Website Design
+              </h3>
+              <p
+                class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300"
+              >
+                A wonderful serenity has taken possession of my entire soul,
+                like these sweet mornings.
+              </p>
+              <div
+                class="h-[45px] w-[45px] bg-[#B0B0B0] flex justify-center items-center ml-5 mt-8 group-hover:bg-[#393b3e] hover:bg-[#e5540a] duration-300"
+              >
+                <i class="fa-solid fa-arrow-right text-white text-center"></i>
+              </div>
             </div>
-
+          </div>
+          <div class="group">
+            <div
+              class="w-full h-[400px] bg-cardBg border-r border-gray-200 group-hover:bg-black duration-300"
+            >
+              <i
+                class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"
+              ></i>
+              <h3
+                class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300"
+              >
+                Website Design
+              </h3>
+              <p
+                class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300"
+              >
+                A wonderful serenity has taken possession of my entire soul,
+                like these sweet mornings.
+              </p>
+              <div
+                class="h-[45px] w-[45px] bg-[#B0B0B0] flex justify-center items-center ml-5 mt-8 group-hover:bg-[#393b3e] hover:bg-[#e5540a] duration-300"
+              >
+                <i class="fa-solid fa-arrow-right text-white text-center"></i>
+              </div>
+            </div>
+          </div>
+          <div class="group">
+            <div
+              class="w-full h-[400px] bg-cardBg group-hover:bg-black duration-300"
+            >
+              <i
+                class="fa-regular fa-house text-[#e5540a] text-[64px] py-10 pl-3 group-hover:text-white duration-300"
+              ></i>
+              <h3
+                class="text-[#323232] font-normal text-[30px] px-5 group-hover:text-white duration-300"
+              >
+                Website Design
+              </h3>
+              <p
+                class="font-light text-[17px] text-[#687693] w-[255px] px-5 group-hover:text-white duration-300"
+              >
+                A wonderful serenity has taken possession of my entire soul,
+                like these sweet mornings.
+              </p>
+              <div
+                class="h-[45px] w-[45px] bg-[#B0B0B0] flex justify-center items-center ml-5 mt-8 group-hover:bg-[#393b3e] hover:bg-[#e5540a] duration-300"
+              >
+                <i class="fa-solid fa-arrow-right text-white text-center"></i>
+              </div>
+            </div>
+          </div>
         </div>
-        </div>
+      </div>
     </section>
-    <section class="bg-slate-100">
-        <div class="container mx-auto">
-            <p class="py-10 font-medium text-[20px]">I always try to put my best service to my client . I always try to put my best service to my client . I
-            always try to put my best service to my client . I always try to put my best service to my client .  </p>
-
+    <section class="bg-cardBg">
+      <div
+        class="container mx-auto border-x border-gray-200 px-4 sm:px-6 lg:px-10 py-4 lg:py-8 overflow-hidden"
+      >
+        <div class="animate-scroll whitespace-nowrap">
+          <span
+            class="text-2xl sm:text-3xl lg:text-[64px] font-semibold text-[#53565b] inline-block"
+          >
+            I always try to put my best service to my client I always try to put
+            my best service to my client
+          </span>
         </div>
+      </div>
     </section>
+    <section class="mb-30 border-b border-gray-200">
+      <div
+        class="container mx-auto border-x border-gray-200 px-4 sm:px-6 lg:px-10 pt-20 sm:pt-36"
+      >
+        <div class="relative">
+          <div class="border-2 h-12 w-10 border-[#e5540a] mx-auto">
+            <p
+              class="text-[#e5540a] font-medium text-[18px] bg-white absolute top-[10px] left-1/2 whitespace-nowrap"
+            >
+              Pricing
+            </p>
+          </div>
+        </div>
+        <h3
+          class="text-[32px] sm:text-[48px] lg:text-[64px] font-medium text-center"
+        >
+          My Pricing Plan
+        </h3>
 
-
-</body>
-
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 my-10 lg:my-20"
+        >
+          <div class="bg-cardBg">
+            <button
+              class="py-1 px-8 mx-auto bg-black text-white flex justify-center rounded-b-lg"
+            >
+              Basic
+            </button>
+            <div class="text-center mt-6 px-4">
+              <h3 class="font-medium text-[25px] text-black">
+                $120
+                <span class="font-normal text-gray-500 text-[18px]"
+                  >/per month</span
+                >
+              </h3>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Consectetur adipiscing elit.
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Purusout phasellus.
+              </p>
+              <div class="h-[1px] bg-gray-200 mt-10 mx-6"></div>
+              <p class="font-normal text-[18px] text-[#687693] pt-10">
+                Web App design
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Software Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                3D Animation Add
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Web Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Graphic Design
+              </p>
+              <button
+                class="border py-3 px-8 border-[#e5540a] text-[#e5540a] mt-10 mb-6 hover:text-white hover:bg-[#e5540a] duration-300"
+              >
+                Choose Plan
+              </button>
+            </div>
+          </div>
+          <div class="bg-cardBg">
+            <button
+              class="py-1 px-8 mx-auto bg-black text-white flex justify-center rounded-b-lg"
+            >
+              Premium
+            </button>
+            <div class="text-center mt-6 px-4">
+              <h3 class="font-medium text-[25px] text-black">
+                $210<span class="font-normal text-gray-500 text-[18px]"
+                  >/per month</span
+                >
+              </h3>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Consectetur adipiscing elit.
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Purusout phasellus.
+              </p>
+              <div class="h-[1px] bg-gray-200 mt-10 mx-6"></div>
+              <p class="font-normal text-[18px] text-[#687693] pt-10">
+                Web App design
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Software Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                3D Animation Add
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Web Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Graphic Design
+              </p>
+              <button
+                class="border py-3 px-8 border-[#e5540a] text-[#e5540a] mt-10 mb-6 hover:text-white hover:bg-[#e5540a] duration-300"
+              >
+                Choose Plan
+              </button>
+            </div>
+          </div>
+          <div class="bg-cardBg md:col-span-2 lg:col-span-1">
+            <button
+              class="py-1 px-8 mx-auto bg-black text-white flex justify-center rounded-b-lg"
+            >
+              Advanced
+            </button>
+            <div class="text-center mt-6 px-4">
+              <h3 class="font-medium text-[25px] text-black">
+                $373<span class="font-normal text-gray-500 text-[18px]"
+                  >/per month</span
+                >
+              </h3>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Consectetur adipiscing elit.
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Purusout phasellus.
+              </p>
+              <div class="h-[1px] bg-gray-200 mt-10 mx-6"></div>
+              <p class="font-normal text-[18px] text-[#687693] pt-10">
+                Web App design
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Software Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                3D Animation Add
+              </p>
+              <p class="font-normal text-[18px] text-[#687693] py-3">
+                Web Development
+              </p>
+              <p class="font-normal text-[18px] text-[#687693]">
+                Graphic Design
+              </p>
+              <button
+                class="border py-3 px-8 border-[#e5540a] text-[#e5540a] mt-10 mb-6 hover:text-white hover:bg-[#e5540a] duration-300"
+              >
+                Choose Plan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>
